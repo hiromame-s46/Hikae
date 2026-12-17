@@ -1,0 +1,15 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "パネルと設定ウィンドウに必要な最小限の権限",
+  "windows": [
+    "panel",
+    "settings",
+    "welcome"
+  ],
+  "permissions": [
+    "core:event:default",
+    "core:app:default",
+    "core:window:allow-close"
+  ]
+}

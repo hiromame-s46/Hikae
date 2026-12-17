@@ -1,0 +1,211 @@
+/* Hikae — 白い紙と複写インクの藍。飾りは「切り取り線」と「朱の印」だけ。 */
+:root {
+  color-scheme: light dark;
+
+  --surface: #fbfbfc;                     /* パネル・吹き出しの地 */
+  --surface-raised: #ffffff;              /* 入力欄・ボタン */
+  --paper: rgba(255, 255, 255, .9);
+  --well: rgba(23, 24, 32, 0.05);         /* 検索欄 */
+  --ink: #17181e;                         /* 本文 */
+  --pencil: #686b78;                      /* 補足 */
+  --faint: #a0a3af;                       /* さらに控えめ */
+  --rule: rgba(23, 24, 32, 0.08);         /* 罫線 */
+  --hover: rgba(23, 24, 32, 0.045);
+  --select: rgba(68, 64, 196, 0.11);      /* 選択中の行 */
+  --carbon: #4440c4;                      /* 複写インクの藍: 選択・主な操作 */
+  --action: #4941c8;
+  --carbon-ink: #ffffff;
+  --carbon-soft: rgba(68, 64, 196, 0.1);
+  --seal: #d2402b;                        /* 朱の印: ピン留め */
+  --ok: #1f8a4c;
+  --shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.14),
+    0 12px 32px -8px rgba(20, 20, 40, 0.28),
+    0 2px 6px rgba(20, 20, 40, 0.06);
+
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", "Hiragino Sans",
+    "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", "Consolas", "Menlo", monospace;
+
+  /* 文字の大きさ（13px 基準） */
+  --t-xs: 11px;
+  --t-s: 12px;
+  --t-m: 13px;
+  --t-l: 15px;
+  --t-xl: 20px;
+
+  --r-panel: 14px;
+  --r-row: 8px;
+  --r-small: 5px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #25262c;
+    --surface-raised: #2e2f36;
+    --paper: rgba(49, 50, 58, .93);
+    --well: rgba(255, 255, 255, 0.06);
+    --ink: #ecedf1;
+    --pencil: #9a9caa;
+    --faint: #6c6f7c;
+    --rule: rgba(255, 255, 255, 0.08);
+    --hover: rgba(255, 255, 255, 0.05);
+    --select: rgba(124, 120, 255, 0.2);
+    --carbon: #b5b1ff;
+    --action: #6159d9;
+    --carbon-soft: rgba(124, 120, 255, 0.16);
+    --seal: #f0644e;
+    --ok: #4cc07a;
+    --shadow:
+      0 0 0 0.5px rgba(0, 0, 0, 0.6),
+      inset 0 0 0 0.5px rgba(255, 255, 255, 0.08),
+      0 14px 36px -8px rgba(0, 0, 0, 0.55);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  font: var(--t-m) / 1.45 var(--font);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  /* 日本語を文節で折り返す（WebView2 のみ対応、WKWebView は無視） */
+  word-break: auto-phrase;
+  text-wrap: pretty;
+}
+
+html[data-view="panel"],
+html[data-view="panel"] body {
+  background: transparent;
+  overflow: hidden;
+  user-select: none;
+  cursor: default;
+}
+
+html[data-view="settings"] body,
+html[data-view="welcome"] body {
+  background: var(--surface);
+}
+
+#app {
+  height: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+kbd {
+  font: inherit;
+  font-feature-settings: "tnum" 1;
+}
+
+:focus-visible {
+  outline: 2px solid var(--carbon);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /* duration だけを設定すると、本来動かない行の位置や order まで 1 フレーム遅れる。 */
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* カテゴリの色 */
+:root {
+  --cat-red: #e5484d;
+  --cat-orange: #ef6c1a;
+  --cat-yellow: #d39b14;
+  --cat-green: #2f9e64;
+  --cat-blue: #1f7ae0;
+  --cat-purple: #8e4ec6;
+  --cat-gray: #8b8d98;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cat-red: #ff6369;
+    --cat-orange: #ff8b3e;
+    --cat-yellow: #f2c14e;
+    --cat-green: #4cc38a;
+    --cat-blue: #5aa9ff;
+    --cat-purple: #b07ff0;
+    --cat-gray: #9a9caa;
+  }
+}
+
+/* すりガラス（macOS）: 後ろの画面のぼかしは OS が敷く。ここでは複写の薄紙の色を薄く重ね、上の縁に光を入れる */
+:root {
+  --glass-tint: rgba(252, 252, 254, 0.4);    /* パネル・吹き出し */
+  --glass-window: rgba(250, 250, 252, 0.55); /* 設定・案内（長い文を読むので少し濃く） */
+  --glass-edge: inset 0 0.5px 0 rgba(255, 255, 255, 0.75);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --glass-tint: rgba(32, 33, 39, 0.4);
+    --glass-window: rgba(28, 29, 34, 0.5);
+    --glass-edge: inset 0 0.5px 0 rgba(255, 255, 255, 0.12);
+  }
+}
+html[data-glass="on"][data-view="settings"] body,
+html[data-glass="on"][data-view="welcome"] body {
+  background: var(--glass-window);
+}
+
+/* ブラウザの見本（npm run dev）: OS のぼかしの代わりに、壁紙と backdrop-filter で近い見た目を出す */
+html[data-mock][data-glass="on"] {
+  --glass-tint: rgba(248, 248, 251, 0.68);
+  --glass-window: rgba(248, 248, 251, 0.74);
+  background:
+    radial-gradient(40% 55% at 18% 30%, #3f7be0 0, transparent 70%),
+    radial-gradient(35% 50% at 70% 20%, #f08a4b 0, transparent 70%),
+    radial-gradient(45% 60% at 60% 85%, #3cae7d 0, transparent 70%),
+    radial-gradient(30% 40% at 92% 60%, #c64fb0 0, transparent 70%),
+    #e9e4dc;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-mock][data-glass="on"] {
+    --glass-tint: rgba(36, 37, 43, 0.66);
+    --glass-window: rgba(32, 33, 38, 0.72);
+    background-color: #1d2230;
+  }
+}
+html[data-mock][data-glass="on"] .list-panel,
+html[data-mock][data-glass="on"] .popover,
+html[data-mock][data-glass="on"][data-view="settings"] body,
+html[data-mock][data-glass="on"][data-view="welcome"] body {
+  -webkit-backdrop-filter: blur(30px) saturate(1.8);
+  backdrop-filter: blur(30px) saturate(1.8);
+}
+
+html[data-view="welcome"], html[data-view="settings"] {
+  --pencil: #595f70;
+  --faint: #777e90;
+  --sheet: rgba(253, 253, 255, .62);
+  --rule: #2225411a;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-view="welcome"], html[data-view="settings"] {
+    --pencil: #babdce;
+    --faint: #a1a6b7;
+    --sheet: rgba(32, 33, 40, .61);
+    --rule: #d9daff20;
+  }
+}
+html[data-mock][data-glass="on"]:is([data-view="welcome"], [data-view="settings"]) {
+  background: linear-gradient(135deg, #c3d7f6, #efdfed 60%, #c5dcf2);
+}
+@media (prefers-color-scheme: dark) {
+  html[data-mock][data-glass="on"]:is([data-view="welcome"], [data-view="settings"]) {
+    background: linear-gradient(135deg, #20234e, #442f36 60%, #1a495c);
+  }
+}
